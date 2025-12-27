@@ -1,0 +1,33 @@
+from bot.utils.validators import is_valid_pick
+
+def test_valid_pick():
+    pick = {
+        "sport": "NBA",
+        "player": "Zion Williamson",
+        "prop_type": "Points",
+        "line": 19.5,
+        "pick": "Over",
+        "odds": "1.78x"
+    }
+    assert is_valid_pick(pick) is True
+
+def test_missing_field():
+    pick = {
+        "sport": "NBA",
+        "player": "Zion Williamson",
+        "prop_type": "Points",
+        "line": 19.5,
+        "pick": "Over"
+    }
+    assert is_valid_pick(pick) is False
+
+def test_invalid_line_type():
+    pick = {
+        "sport": "NBA",
+        "player": "Zion Williamson",
+        "prop_type": "Points",
+        "line": "not a number",
+        "pick": "Over",
+        "odds": "1.78x"
+    }
+    assert is_valid_pick(pick) is False
